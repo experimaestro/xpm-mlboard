@@ -107,6 +107,15 @@ function withNumberFormats(columnsConfig, types) {
   return config;
 }
 
+// Column identifying the run of each row (loader.RUN_COLUMN): the tag columns
+// say the same, so it is hidden unless a saved view shows it
+const HIDDEN_COLUMNS = ["run"];
+
+function defaultColumns(attrs, columns) {
+  if (Array.isArray(attrs.columns)) return;
+  attrs.columns = columns.filter((c) => !HIDDEN_COLUMNS.includes(c));
+}
+
 // A saved view lists its visible columns, so columns that appeared since (e.g. a
 // task wrote a new metric) would stay hidden: show them in the grid view, and
 // remember which columns the view has seen (`known_columns`, our own key).
@@ -182,7 +191,9 @@ async function mount(table) {
   if (!attrs.theme) attrs.theme = defaultTheme();
   if (!attrs.title) attrs.title = table.name;
   attrs.columns_config = withNumberFormats(attrs.columns_config, table.types);
-  showNewColumns(attrs, Object.keys(table.types || {}));
+  const columns = Object.keys(table.types || {});
+  defaultColumns(attrs, columns);
+  showNewColumns(attrs, columns);
 
   const model = new SocketModel(table.table, attrs, saver(table.name));
   const mounted = { name: table.name, hosted: table.table, model, cleanup: null };
