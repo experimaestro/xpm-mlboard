@@ -1778,7 +1778,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "experimaestro", specifier = ">=2.10.0" },
+    { name = "experimaestro", specifier = ">=2.10.0,<4" },
     { name = "perspective-python", marker = "extra == 'tables'", specifier = ">=5.6,<6" },
     { name = "polars", marker = "extra == 'tables'", specifier = ">=1" },
     { name = "tensorboard", marker = "extra == 'tensorboard'", specifier = ">=2.21" },

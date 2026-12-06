@@ -10,7 +10,7 @@ license = {text = "GPL-3"}
 dependencies = [
     # Service.sync_files (2.10): the table files of the jobs are synced when
     # monitoring a remote workspace
-    "experimaestro>=2.10.0",
+    "experimaestro>=2.10.0,<4",
 ]
 
 [project.optional-dependencies]
